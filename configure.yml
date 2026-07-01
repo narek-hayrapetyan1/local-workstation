@@ -1,0 +1,26 @@
+---
+- name: Configure simulated local server
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ensure logs directory has strict owner-only permissions
+      ansible.builtin.file:
+        path: ./simulated_server/logs
+        state: directory
+        mode: '0700'
+
+    - name: Create application settings file
+      ansible.builtin.copy:
+        dest: ./simulated_server/config/app_settings.ini
+        mode: '0600'
+        content: |
+          [application]
+          name = local_workstation_demo
+          environment = local_dev
+          log_directory = ./simulated_server/logs
+
+          [settings]
+          debug = true
+          status = configured
